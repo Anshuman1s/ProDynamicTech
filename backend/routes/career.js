@@ -41,7 +41,7 @@ const fileFilter = (req, file, cb) => {
 const upload = multer({
   storage,
   fileFilter,
-  limits: { fileSize: 5 * 1024 * 1024 }, // 5 MB file size limit
+  limits: { fileSize: 1024 * 1024 + 1 }, // 1 MB limit (multer rejects files that reach this number)
 });
 
 router.post('/', upload.single('resume'), async (req, res) => {
@@ -118,6 +118,9 @@ router.post('/', upload.single('resume'), async (req, res) => {
 
 // Custom error handling for multer limits/filters
 router.use((err, req, res, next) => {
+  if (err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({ error: 'Resume must be 1MB or smaller. Please upload a smaller file.' });
+  }
   if (err instanceof multer.MulterError) {
     return res.status(400).json({ error: `Upload error: ${err.message}` });
   }
