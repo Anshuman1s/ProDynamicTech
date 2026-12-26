@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link, useLocation } from 'react-router-dom';
 
 import { 
   Lock, 
@@ -22,6 +23,7 @@ import {
 } from 'lucide-react';
 
 export default function AdminDashboard() {
+  const passwordWasReset = Boolean(useLocation().state?.passwordReset);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [adminUser, setAdminUser] = useState(null);
   const [email, setEmail] = useState('');
@@ -181,6 +183,13 @@ export default function AdminDashboard() {
               <Database className="h-5 w-5 text-slate-300" />
             </div>
 
+            {passwordWasReset && !loginError && (
+              <div role="status" className="mb-6 p-4 bg-green-50 border border-green-200 rounded-sm flex items-start space-x-3 text-green-800 text-sm">
+                <CheckCircle className="h-5 w-5 shrink-0 mt-0.5" />
+                <span>Password reset successfully. Please sign in with your new password.</span>
+              </div>
+            )}
+
             {loginError && (
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -251,6 +260,12 @@ export default function AdminDashboard() {
                 {loading ? 'Authenticating...' : 'Sign In as Admin'}
               </button>
             </form>
+
+            <div className="mt-6 text-center">
+              <Link to="/adminpdt/reset" className="text-sm font-medium text-blue-600 hover:underline">
+                Reset password
+              </Link>
+            </div>
           </div>
           
           <div className="mt-8 text-center text-slate-400 text-xs">

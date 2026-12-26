@@ -15,6 +15,7 @@ import Leadership from './components/Leadership';
 import About from './components/About';
 import Legal from './components/Legal';
 import AdminDashboard from './components/AdminDashboard';
+import ResetPassword from './components/ResetPassword';
 
 // Helper component to handle smooth scrolling to section hashes
 function ScrollToHashElement() {
@@ -165,6 +166,16 @@ function AnimatedRoutes() {
             <div className="pt-20">
               <PageWrapper>
                 <AdminDashboard />
+              </PageWrapper>
+            </div>
+          }
+        />
+        <Route
+          path="/adminpdt/reset"
+          element={
+            <div className="pt-20">
+              <PageWrapper>
+                <ResetPassword />
               </PageWrapper>
             </div>
           }
