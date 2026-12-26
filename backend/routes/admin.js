@@ -38,6 +38,43 @@ router.post('/login', async (req, res) => {
   }
 });
 
+// Reset admin password (requires the current password)
+router.post('/reset-password', async (req, res) => {
+  const { email, oldPassword, newPassword, confirmPassword } = req.body;
+
+  if (![email, oldPassword, newPassword, confirmPassword].every((v) => typeof v === 'string' && v)) {
+    return res.status(400).json({ error: 'All fields are required' });
+  }
+  if (newPassword !== confirmPassword) {
+    return res.status(400).json({ error: 'New passwords do not match' });
+  }
+  if (newPassword.length < 8) {
+    return res.status(400).json({ error: 'New password must be at least 8 characters' });
+  }
+  // bcrypt ignores everything after 72 bytes
+  if (Buffer.byteLength(newPassword, 'utf8') > 72) {
+    return res.status(400).json({ error: 'New password is too long (maximum 72 characters)' });
+  }
+  if (newPassword === oldPassword) {
+    return res.status(400).json({ error: 'New password must be different from the old password' });
+  }
+
+  try {
+    const user = await User.findOne({ email: email.trim().toLowerCase() });
+    if (!user || !(await bcrypt.compare(oldPassword, user.password))) {
+      return res.status(401).json({ error: 'Email or old password is incorrect' });
+    }
+
+    user.password = await bcrypt.hash(newPassword, 10);
+    await user.save();
+
+    return res.status(200).json({ success: true, message: 'Password reset successfully' });
+  } catch (error) {
+    console.error('Reset password error:', error);
+    return res.status(500).json({ error: 'Server error while resetting password' });
+  }
+});
+
 // Get all submissions (Contact and Career)
 router.get('/submissions', async (req, res) => {
   const adminEmail = req.headers['x-admin-email'];

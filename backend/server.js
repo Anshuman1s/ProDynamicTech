@@ -34,7 +34,7 @@ async function seedAdmins() {
   try {
     const adminEmails = [
       'info@prodynamicstechnologies.com',
-      'prerna@prodynamictechnologies.com'
+      'prena@prodynamictechnologies.com'
     ];
     const password = 'prodynamic@technologies7887';
 
