@@ -11,19 +11,36 @@ const services = [
     id: 1,
     title: "Dynamics Staffing",
     image: dynamicsStaffingImg,
-    description: "We specialize in hiring across the entire Microsoft Dynamics ecosystem, including Dynamics 365 CRM, Finance & Operations (F&O), NAV, Business Central, and other Dynamics technologies. We also have experienced bench resources available for immediate deployment across these technologies. Whether you need permanent hires, contract staffing, or project-based resources, we are ready to help you build a future-ready workforce for your Microsoft Dynamics initiatives.",
+    points: [
+      "Hiring across the entire Microsoft Dynamics ecosystem",
+      "Dynamics 365 CRM, Finance & Operations (F&O), NAV, Business Central, and more",
+      "Experienced bench resources available for immediate deployment",
+      "Permanent hires, contract staffing, or project-based resources",
+      "A future-ready workforce for your Microsoft Dynamics initiatives",
+    ],
   },
   {
     id: 2,
     title: "Niche Technology Hiring",
     image: nicheHiringImg,
-    description: "We have strong expertise in niche technology hiring, supported by a team of experienced recruiters who specialize in identifying and delivering high-quality talent for hard-to-fill technical positions. We are committed to quality hiring and focus on providing the right talent that aligns with our clients’ technical requirements and business goals.",
+    points: [
+      "Strong expertise in niche technology hiring",
+      "Experienced recruiters who specialize in hard-to-fill technical positions",
+      "High-quality talent, with a commitment to quality hiring",
+      "Candidates aligned with your technical requirements and business goals",
+    ],
   },
   {
     id: 3,
     title: "AI in Human Resources",
     image: aiInHrImg,
-    description: "Our recruitment team leverages Artificial Intelligence (AI) to deliver faster, more efficient, and high-quality hiring outcomes. Our recruiters are trained to use AI tools in their day-to-day recruitment activities, enabling them to streamline sourcing, screening, candidate engagement, and overall hiring processes. In addition, we provide AI training for HR professionals, helping organizations adopt AI-powered recruitment practices and improve productivity, efficiency, and decision-making.",
+    points: [
+      "Faster, more efficient, high-quality hiring with Artificial Intelligence (AI)",
+      "Recruiters trained to use AI tools in their day-to-day work",
+      "Streamlined sourcing, screening, and candidate engagement",
+      "AI training for HR professionals",
+      "Support for adopting AI-powered recruitment to improve productivity, efficiency, and decision-making",
+    ],
   }
 ];
 
@@ -78,9 +95,11 @@ export default function Services() {
                   <h3 className="text-xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors">
                     {service.title}
                   </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed">
-                    {service.description}
-                  </p>
+                  <ul className="list-disc pl-5 space-y-2.5 text-left text-slate-600 text-sm leading-relaxed marker:text-blue-600">
+                    {service.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
                 </div>
               </motion.div>
             );

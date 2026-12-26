@@ -92,7 +92,7 @@ export default function FAQ() {
                 {/* Answer Content */}
                 <div
                   className={`transition-all duration-300 ease-in-out ${
-                    isOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
+                    isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                   }`}
                 >
                   <div className="px-6 pb-6 pt-1 text-slate-600 text-sm leading-relaxed border-t border-slate-50">

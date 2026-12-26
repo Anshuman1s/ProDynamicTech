@@ -145,7 +145,7 @@ export default function Footer() {
               </li>
               <li className="flex items-center space-x-3">
                 <Mail className="h-5 w-5 text-slate-400 shrink-0" />
-                <span>info@prodynamicstechnologies.com</span>
+                <span className="min-w-0 wrap-anywhere">info@<wbr />prodynamicstechnologies.com</span>
               </li>
             </ul>
           </div>

@@ -111,10 +111,10 @@ export default function Contact() {
                   <div className="h-10 w-10 flex items-center justify-center bg-blue-100 text-blue-700 rounded-sm shrink-0">
                     <Mail className="h-5 w-5" />
                   </div>
-                  <div className="text-left">
+                  <div className="text-left min-w-0 wrap-anywhere">
                     <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Email Us</p>
                     <a href="mailto:info@prodynamics.com" className="text-sm font-medium text-slate-900 hover:text-blue-600">
-                      info@prodynamicstechnologies.com
+                      info@<wbr />prodynamicstechnologies.com
                     </a>
                   </div>
                 </div>
@@ -190,7 +190,7 @@ export default function Contact() {
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    placeholder="Enter your name"
+                    placeholder="Your name"
                     className="px-4 py-3 border border-slate-200 focus:border-slate-900 focus:outline-hidden rounded-sm transition-colors text-slate-800 placeholder-slate-400 bg-transparent text-base"
                   />
                 </div>
@@ -207,7 +207,7 @@ export default function Contact() {
                     value={formData.email}
                     onChange={handleInputChange}
                     required
-                    placeholder="Enter your email address"
+                    placeholder="Email address"
                     className="px-4 py-3 border border-slate-200 focus:border-slate-900 focus:outline-hidden rounded-sm transition-colors text-slate-800 placeholder-slate-400 bg-transparent text-base"
                   />
                 </div>
@@ -224,7 +224,7 @@ export default function Contact() {
                     value={formData.phone}
                     onChange={handleInputChange}
                     required
-                    placeholder="Enter your mobile number"
+                    placeholder="Mobile number"
                     className="px-4 py-3 border border-slate-200 focus:border-slate-900 focus:outline-hidden rounded-sm transition-colors text-slate-800 placeholder-slate-400 bg-transparent text-base"
                   />
                 </div>

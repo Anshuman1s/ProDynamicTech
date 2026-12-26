@@ -1,19 +1,15 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: 'Satoshi', sans-serif;
+  --font-sans: 'JetBrains Mono', ui-monospace, monospace;
   
   /* Primary brand colors */
   --color-brand-dark: #0f172a;
   --color-brand-accent: #2563eb;
-  
-  /* Default font overrides */
-  --font-family-sans: 'Outfit', sans-serif;
 }
 
 html, body {
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-sans);
   background-color: #fcfcfd;
   color: #1e293b;
 }

@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { UploadCloud, CheckCircle, AlertCircle, Send } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+const MAX_RESUME_SIZE = 1024 * 1024; // 1 MB (keep in sync with backend/routes/career.js)
+
 export default function Career() {
   const [formData, setFormData] = useState({
     name: '',
@@ -10,6 +12,7 @@ export default function Career() {
     message: ''
   });
   const [resume, setResume] = useState(null);
+  const [fileError, setFileError] = useState('');
   const [status, setStatus] = useState({ type: null, message: '' });
   const [loading, setLoading] = useState(false);
   const fileInputRef = useRef(null);
@@ -28,26 +31,21 @@ export default function Career() {
       const ext = file.name.split('.').pop().toLowerCase();
       
       if (!allowedExtensions.includes(ext)) {
-        setStatus({
-          type: 'error',
-          message: 'Unsupported file type. Please upload PDF, DOC, or DOCX.'
-        });
+        setFileError('Unsupported file type. Please upload PDF, DOC, or DOCX.');
         setResume(null);
         if (fileInputRef.current) fileInputRef.current.value = '';
         return;
       }
       
-      if (file.size > 5 * 1024 * 1024) {
-        setStatus({
-          type: 'error',
-          message: 'File size exceeds 5MB limit.'
-        });
+      if (file.size > MAX_RESUME_SIZE) {
+        setFileError('This file is larger than 1MB. Please upload a smaller file.');
         setResume(null);
         if (fileInputRef.current) fileInputRef.current.value = '';
         return;
       }
 
       setResume(file);
+      setFileError('');
       setStatus({ type: null, message: '' });
     }
   };
@@ -172,7 +170,7 @@ export default function Career() {
                 value={formData.name}
                 onChange={handleInputChange}
                 required
-                placeholder="Enter your full name"
+                placeholder="Full name"
                 className="px-4 py-3 border border-slate-200 focus:border-slate-900 focus:outline-hidden rounded-sm transition-colors text-slate-800 placeholder-slate-400 bg-transparent text-base"
               />
             </div>
@@ -189,7 +187,7 @@ export default function Career() {
                 value={formData.email}
                 onChange={handleInputChange}
                 required
-                placeholder="Enter your email address"
+                placeholder="Email address"
                 className="px-4 py-3 border border-slate-200 focus:border-slate-900 focus:outline-hidden rounded-sm transition-colors text-slate-800 placeholder-slate-400 bg-transparent text-base"
               />
             </div>
@@ -206,7 +204,7 @@ export default function Career() {
                 value={formData.phone}
                 onChange={handleInputChange}
                 required
-                placeholder="Enter your mobile number"
+                placeholder="Mobile number"
                 className="px-4 py-3 border border-slate-200 focus:border-slate-900 focus:outline-hidden rounded-sm transition-colors text-slate-800 placeholder-slate-400 bg-transparent text-base"
               />
             </div>
@@ -240,11 +238,11 @@ export default function Career() {
               className="border-2 border-dashed border-slate-200 hover:border-slate-400 transition-colors rounded-sm p-8 flex flex-col items-center justify-center cursor-pointer bg-slate-50/50"
             >
               <UploadCloud className="h-10 w-10 text-slate-400 mb-3" />
-              <span className="text-sm font-semibold text-slate-700">
+              <span className="text-sm font-semibold text-slate-700 text-center wrap-anywhere">
                 {resume ? resume.name : 'Click to select and upload resume'}
               </span>
               <span className="text-xs text-slate-500 mt-1">
-                {resume ? `${(resume.size / 1024 / 1024).toFixed(2)} MB` : 'Max file size 5MB'}
+                {resume ? `${(resume.size / 1024 / 1024).toFixed(2)} MB` : 'Max file size 1MB'}
               </span>
               <input
                 type="file"
@@ -254,6 +252,12 @@ export default function Career() {
                 className="hidden"
               />
             </div>
+            {fileError && (
+              <p role="alert" className="mt-2 flex items-start space-x-2 text-sm font-medium text-red-600">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <span>{fileError}</span>
+              </p>
+            )}
           </div>
 
           {/* Submit Button */}
