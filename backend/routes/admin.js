@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import User from '../models/User.js';
 import Contact from '../models/Contact.js';
 import Career from '../models/Career.js';
+import { ADMIN_EMAILS } from '../config/admins.js';
 
 const router = express.Router();
 
@@ -79,12 +80,7 @@ router.post('/reset-password', async (req, res) => {
 router.get('/submissions', async (req, res) => {
   const adminEmail = req.headers['x-admin-email'];
 
-  const allowedAdmins = [
-    'info@prodynamicstechnologies.com',
-    'prerna@prodynamictechnologies.com'
-  ];
-
-  if (!adminEmail || !allowedAdmins.includes(adminEmail.toLowerCase())) {
+  if (!adminEmail || !ADMIN_EMAILS.includes(adminEmail.toLowerCase())) {
     return res.status(403).json({ error: 'Unauthorized access' });
   }
 

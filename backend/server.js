@@ -9,6 +9,7 @@ import careerRoutes from './routes/career.js';
 import bcrypt from 'bcryptjs';
 import User from './models/User.js';
 import adminRoutes from './routes/admin.js';
+import { ADMIN_EMAILS } from './config/admins.js';
 
 dotenv.config();
 
@@ -22,28 +23,35 @@ if (!fs.existsSync(uploadsDir)) {
   fs.mkdirSync(uploadsDir, { recursive: true });
 }
 
+// CLIENT_URL can hold several site addresses separated by commas
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((url) => url.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 // Middleware
 app.use(cors({
-  origin:process.env.CLIENT_URL,
+  origin: allowedOrigins,
   credentials:true
 }));
 app.use(express.json());
 app.use('/uploads', express.static(uploadsDir));
 
+// Creates missing admin accounts. Existing accounts keep their current password.
 async function seedAdmins() {
-  try {
-    const adminEmails = [
-      'info@prodynamicstechnologies.com',
-      'prena@prodynamictechnologies.com'
-    ];
-    const password = 'prodynamic@technologies7887';
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) {
+    console.warn('ADMIN_PASSWORD is not set: missing admin accounts will not be created.');
+    return;
+  }
 
-    for (const email of adminEmails) {
-      const existingUser = await User.findOne({ email: email.toLowerCase() });
+  try {
+    for (const email of ADMIN_EMAILS) {
+      const existingUser = await User.findOne({ email });
       if (!existingUser) {
         const hashedPassword = await bcrypt.hash(password, 10);
         const newUser = new User({
-          email: email.toLowerCase(),
+          email,
           password: hashedPassword,
         });
         await newUser.save();
